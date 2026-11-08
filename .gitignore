@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# Large datasets
+data/raw/
+data/processed/
+*.zip
+*.tar
+*.tar.gz
+
+# Model files
+*.h5
+*.keras
+*.pt
+*.pth
+*.ckpt
+*.tflite
+
+# TensorBoard
+logs/
+runs/
+
+# OS
+.DS_Store
+Thumbs.db
