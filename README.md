@@ -28,8 +28,10 @@ negative examples, including clouds, fog, haze, and dust.
 | Role 5 | CNN-LSTM Architecture and Training |
 | Role 6 | Model Evaluation and Comparison |
 
-Each role has an assigned notebook directory. Members should
-coordinate changes that affect other roles.
+Each role has an assigned notebook directory and GitHub branch.
+
+Members are responsible for completing their assigned work and
+coordinating changes that affect other roles.
 
 ## 3. Repository Structure
 
@@ -96,7 +98,7 @@ Clone the repository:
     git clone https://github.com/AndrewRCMiller/seis764-wildfire-smoke-detection.git
     cd seis764-wildfire-smoke-detection
 
-Create a virtual environment:
+Create a Python virtual environment:
 
     python3.11 -m venv .venv
 
@@ -173,9 +175,10 @@ and datasets or model outputs to persistent storage.
 If a new library is needed:
 
 1. Discuss the dependency with the team.
-2. Add it to `requirements.txt`.
+2. Add it to `requirements.txt` on your role branch.
 3. Test compatibility with the existing environment.
-4. Submit the update through a pull request.
+4. Coordinate the change with other affected members.
+5. Include the change in your final pull request.
 
 Do not commit virtual environments, downloaded packages,
 or large model files to GitHub.
@@ -188,6 +191,17 @@ to its project responsibility.
 Members may create additional notebooks within their
 assigned directory as needed.
 
+### Notebook Assignments
+
+| Role | Notebook Directory |
+|---|---|
+| Role 1 | `notebooks/01_dataset_preparation/` |
+| Role 2 | `notebooks/02_cnn_architecture/` |
+| Role 3 | `notebooks/03_cnn_training/` |
+| Role 4 | `notebooks/04_temporal_sequences/` |
+| Role 5 | `notebooks/05_cnn_lstm/` |
+| Role 6 | `notebooks/06_model_evaluation/` |
+
 ### Notebook Guidelines
 
 1. Work primarily within your assigned notebook directory.
@@ -195,8 +209,9 @@ assigned directory as needed.
 3. Organize notebooks with Markdown explanations.
 4. Do not commit large datasets or model files.
 5. Remove unnecessary outputs before committing notebooks.
-6. Commit and push changes regularly to your Git branch.
+6. Commit and push changes regularly to your assigned branch.
 7. Coordinate changes to shared code with affected members.
+8. Do not directly modify another role's notebooks without coordination.
 
 ### Shared Notebooks
 
@@ -316,54 +331,166 @@ documented as they are finalized.
 
 ## 8. GitHub Collaboration Workflow
 
-Each member should work on their own Git branch.
+The project uses six dedicated development branches,
+one for each role.
 
-The `main` branch represents the shared, reviewed
-project version.
+Each member works independently on their assigned branch.
+
+The `main` branch is reserved for the shared baseline
+and final integrated project.
+
+Development branches will be merged into `main` through
+pull requests during the final integration phase.
+
+### Branch Assignments
+
+| Role | GitHub Branch |
+|---|---|
+| Role 1 | `role1-dataset-preparation` |
+| Role 2 | `role2-cnn-architecture` |
+| Role 3 | `role3-cnn-training` |
+| Role 4 | `role4-temporal-sequences` |
+| Role 5 | `role5-cnn-lstm` |
+| Role 6 | `role6-model-evaluation` |
+
+These branches are created by the project coordinator.
+
+Members should use their assigned branch rather than
+creating additional branches unless coordinated.
 
 ### Clone the Repository
 
     git clone https://github.com/AndrewRCMiller/seis764-wildfire-smoke-detection.git
     cd seis764-wildfire-smoke-detection
 
-### Create a Working Branch
+### Switch to Your Assigned Branch
 
-    git switch -c feature/your-role
+After cloning, retrieve the latest branch information:
 
-Suggested branches:
+    git fetch origin
 
-- `feature/dataset-preparation`
-- `feature/cnn-architecture`
-- `feature/cnn-training`
-- `feature/temporal-sequences`
-- `feature/cnn-lstm`
-- `feature/model-evaluation`
+Switch to your assigned branch.
+
+For example, Role 2:
+
+    git switch role2-cnn-architecture
+
+If the local branch does not exist, create it from
+the corresponding remote branch:
+
+    git switch --track origin/role2-cnn-architecture
+
+Replace the branch name with your assigned role.
+
+Verify your current branch:
+
+    git branch --show-current
 
 ### Save and Push Changes
 
+After making changes:
+
+    git status
     git add .
     git commit -m "Describe your changes"
-    git push -u origin feature/your-role
+    git push
 
-Before starting new work, synchronize with the latest
-approved changes on the main branch.
+Commit and push regularly to avoid losing work.
 
-Submit a pull request to merge completed work into main.
+Only commit files related to the project.
+Do not commit datasets, model checkpoints, credentials,
+or temporary files.
 
-Do not push directly to main unless coordinated with
-the project team.
+### Working Independently
 
-### Pull Requests
+Each member should:
+
+1. Work on their assigned branch.
+2. Develop notebooks and Python code for their role.
+3. Commit and push changes regularly.
+4. Avoid directly modifying another role's work.
+5. Coordinate shared code and interface changes.
+6. Notify the team when their component is ready.
+
+Do not push directly to `main`.
+
+### Coordination During Development
+
+Although branches remain separate during development,
+the project components must remain compatible.
+
+Members should agree on:
+
+- Dataset paths and directory conventions
+- Image dimensions and preprocessing
+- Label definitions and class mappings
+- Training, validation, and test splits
+- Model input and output formats
+- Temporal sequence structure
+- Evaluation metrics and output formats
+
+Role 1 establishes the shared preprocessing and dataset
+conventions.
+
+Role 4 coordinates temporal sequence requirements
+with Roles 1 and 5.
+
+Roles 2 and 3 coordinate CNN architecture and training.
+
+Role 6 coordinates evaluation requirements with
+the model development and training roles.
+
+Changes affecting multiple roles should be discussed
+in Microsoft Teams.
+
+### Final Integration and Merging
+
+Once individual components are complete, each member
+will submit a pull request from their assigned branch
+into `main`.
+
+The project coordinator will review the pull requests
+and coordinate integration.
+
+Suggested integration order:
+
+1. Role 1 — Dataset preparation and preprocessing
+2. Role 2 — CNN architecture
+3. Role 4 — Temporal sequence preparation
+4. Role 3 — CNN training
+5. Role 5 — CNN-LSTM architecture and training
+6. Role 6 — Model evaluation and comparison
+
+The actual merge order may change depending on
+component dependencies.
+
+Each branch should be tested before merging.
+
+### Pull Request Requirements
 
 Pull requests should include:
 
-- A short description of changes
-- Any dependencies or dataset changes
+- Summary of completed work
+- Files and components changed
+- Dependencies on other roles
 - Testing performed
 - Relevant results or outputs
+- Known issues or limitations
 
-Changes affecting shared code or datasets should be
-reviewed by the relevant team members.
+Merge conflicts must be resolved before integration.
+
+After merging, the combined project should be tested
+to confirm that the components work together.
+
+### Important GitHub Rules
+
+1. Do not push directly to `main`.
+2. Do not force-push shared branches.
+3. Do not delete another member's branch.
+4. Do not merge another role's work without coordination.
+5. Do not commit large datasets or trained models.
+6. Keep GitHub credentials and API keys out of the repository.
+7. Use pull requests for final integration.
 
 ## 9. Model Development and Integration
 
@@ -413,4 +540,12 @@ in Teams rather than being scattered across email threads.
 
 Initial repository and shared infrastructure setup.
 
-Dataset preparation and model development will follow.
+Next steps:
+
+1. Establish the six role branches.
+2. Invite team members to the private GitHub repository.
+3. Create and share the Google Drive project folder.
+4. Download and organize the HPWREN FIgLib dataset.
+5. Establish shared dataset metadata and preprocessing.
+6. Begin independent development on assigned branches.
+7. Integrate and evaluate the completed models.
