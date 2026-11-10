@@ -1,0 +1,28 @@
+# Role 2 additions to the repository's .gitignore
+# Append these lines to the main .gitignore:  cat .gitignore.role2 >> .gitignore
+# Images, checkpoints and Z-codes belong in Google Drive, never in GitHub.
+
+# Model files and exports
+*.keras
+*.h5
+*.weights.h5
+*.npz
+role5_export/
+local_models/
+
+# Images and data copies
+*.jpg
+*.jpeg
+clean_data_local/
+tf_cache/
+/data/
+
+# Python and tool caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+
+# Keep result figures (small PNGs) and run records; remove a line below to exclude them
+# results/figures/*.png
