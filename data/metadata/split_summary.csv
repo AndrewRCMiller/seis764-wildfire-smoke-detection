@@ -1,0 +1,4 @@
+split,images,sequences,event_groups,image_percentage
+test,1209,15,15,12.64
+train,6793,86,66,71.04
+validation,1560,19,14,16.31
