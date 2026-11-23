@@ -1,0 +1,36 @@
+WILDFIRE SMOKE DETECTION - MODEL PREDICTION HANDOFF
+
+Evaluation dataset:
+- Test observations: 1140
+- Reference file: test_evaluation_manifest.csv
+- Do not train or tune models using test labels.
+
+Required prediction CSV columns:
+evaluation_key
+sequence_id
+camera_id
+capture_epoch_s
+image_filename
+predicted_probability
+
+Instructions:
+1. Generate predictions using the trained model.
+2. Use only observations from the test split.
+3. Match each prediction to its evaluation_key in the manifest.
+4. predicted_probability must represent P(smoke), between 0 and 1.
+5. Do not include synthetic or randomly generated predictions.
+6. Do not duplicate evaluation_key values.
+
+CNN:
+- Generate one prediction per evaluated image.
+
+CNN-LSTM:
+- Generate one prediction per five-frame input window.
+- Associate the prediction with the final image in that window.
+- Some initial images may not have predictions.
+
+Save actual predictions as:
+cnn_predictions.csv
+cnn_lstm_predictions.csv
+
+Evaluation will compare models on matched test observations.
