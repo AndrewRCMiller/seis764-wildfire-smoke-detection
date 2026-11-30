@@ -1,0 +1,7 @@
+split,label,windows
+test,0,509
+test,1,571
+train,0,2874
+train,1,3144
+validation,0,654
+validation,1,725
