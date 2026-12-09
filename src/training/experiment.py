@@ -20,6 +20,7 @@ import gc
 import json
 import re
 import shutil
+import tempfile
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -145,12 +146,16 @@ def run_experiment(cfg: Mapping[str, Any], train_data: batching.SplitData, val_d
     if smoke_test:  # pipeline check only: 2 epochs on a few images
         cfg.update(epochs=2, patience=2)
     results_root, ckpt_root = role3_dirs(out_root)
-    run_dir, ckpt_dir = results_root / run_id, ckpt_root / run_id
-    run_dir.mkdir(parents=True, exist_ok=True)
-    ckpt_dir.mkdir(parents=True, exist_ok=True)
-    ckpt_path = ckpt_dir / "best.keras"
-    history_csv = run_dir / "history.csv"
-    (run_dir / "config.json").write_text(json.dumps(cfg, indent=2, sort_keys=True, default=list))
+    run_dir, ckpt_dir = results_root / run_id, ckpt_root / run_id   # final homes (Drive)
+    # Everything is written to fast LOCAL disk first and copied to Drive at the end:
+    # writing many files straight into a Drive-mounted folder can fail with "No such file".
+    work = Path(tempfile.gettempdir()) / "role3_work" / run_id
+    if work.exists():
+        shutil.rmtree(work)
+    work.mkdir(parents=True)
+    ckpt_path = work / "best.keras"
+    history_csv = work / "history.csv"
+    (work / "config.json").write_text(json.dumps(cfg, indent=2, sort_keys=True, default=list))
 
     # ---- data for this run ---------------------------------------------------------
     idx = batching.manifest_indices(train_data.meta, metadata_dir, cfg["train_manifest"])
@@ -241,15 +246,18 @@ def run_experiment(cfg: Mapping[str, Any], train_data: batching.SplitData, val_d
     # ---- save artefacts ------------------------------------------------------------
     pd.DataFrame({"evaluation_key": val_data.meta["sequence_id"] + "||" + val_data.meta["image_filename"],
                   "label": y_val.astype(int), "predicted_probability": val_probs}
-                 ).to_csv(run_dir / "val_predictions.csv", index=False)
-    metrics.offset_report(val_data.meta, val_probs, 0.5).to_csv(run_dir / "val_by_offset.csv", index=False)
-    (run_dir / "metrics.json").write_text(json.dumps({k: v for k, v in row.items() if k != "config_json"},
+                 ).to_csv(work / "val_predictions.csv", index=False)
+    metrics.offset_report(val_data.meta, val_probs, 0.5).to_csv(work / "val_by_offset.csv", index=False)
+    (work / "metrics.json").write_text(json.dumps({k: v for k, v in row.items() if k != "config_json"},
                                                       indent=2, default=str))
-    _plot_curves(pd.DataFrame(hist), best_epoch, run_dir / "learning_curves.png", run_id)
+    _plot_curves(pd.DataFrame(hist), best_epoch, work / "learning_curves.png", run_id)
     extractor = smoke_cnn.build_feature_extractor(best)
-    extractor_path = ckpt_dir / "feature_extractor.keras"
+    extractor_path = work / "feature_extractor.keras"
     extractor.save(extractor_path)
-    _write_handoff(run_dir / "handoff.json", run_id, cfg, row, best, extractor, ckpt_path, extractor_path)
+    # the handoff file records the FINAL (Drive) locations of the models
+    _write_handoff(work / "handoff.json", run_id, cfg, row, best, extractor,
+                   ckpt_dir / "best.keras", ckpt_dir / "feature_extractor.keras")
+    _publish(work, run_dir, ckpt_dir)
     append_log(results_root / LOG_NAME, row)
 
     print(f"[{run_id}] best epoch {best_epoch}/{epochs_run} | val loss {m05['loss']:.4f} acc {m05['accuracy']:.3f} "
@@ -264,6 +272,30 @@ def run_experiment(cfg: Mapping[str, Any], train_data: batching.SplitData, val_d
 # ---------------------------------------------------------------------------
 # Logging and selection helpers
 # ---------------------------------------------------------------------------
+def copy_with_retry(src: Path, dst: Path, tries: int = 5, wait: float = 3.0) -> None:
+    """Copy one file, re-creating the destination folder and retrying (Drive can be briefly flaky)."""
+    last: Exception | None = None
+    for attempt in range(tries):
+        try:
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, dst)
+            if dst.stat().st_size == src.stat().st_size:
+                return
+            raise OSError(f"size mismatch after copying {src.name}")
+        except OSError as err:
+            last = err
+            time.sleep(wait * (attempt + 1))
+    raise RuntimeError(f"Could not copy {src} to {dst} after {tries} tries ({last}). "
+                       f"The finished files are still safe in {src.parent}") from last
+
+
+def _publish(work: Path, run_dir: Path, ckpt_dir: Path) -> None:
+    """Models (*.keras) go to the checkpoint folder, everything else to the results folder."""
+    for f in sorted(work.iterdir()):
+        if f.is_file():
+            copy_with_retry(f, (ckpt_dir if f.suffix == ".keras" else run_dir) / f.name)
+
+
 def append_log(path: Path, row: Mapping[str, Any]) -> None:
     """Append one row; replaces an earlier row with the same run_id (re-runs overwrite)."""
     new = pd.DataFrame([row])
@@ -272,7 +304,9 @@ def append_log(path: Path, row: Mapping[str, Any]) -> None:
         old = old[old["run_id"] != row["run_id"]]
         new = pd.concat([old, new], ignore_index=True, sort=False)
     path.parent.mkdir(parents=True, exist_ok=True)
-    new.to_csv(path, index=False)
+    tmp = Path(tempfile.gettempdir()) / f"role3_{path.name}"
+    new.to_csv(tmp, index=False)
+    copy_with_retry(tmp, path)
 
 
 def read_log(out_root: str | Path, include_smoke_tests: bool = False) -> pd.DataFrame:
@@ -328,7 +362,7 @@ def export_best(out_root: str | Path, run_id: str, name: str = "role3_best") -> 
         "config": (results_root / run_id / "config.json", dest / f"{name}_config.json"),
     }
     for src, dst in files.values():
-        shutil.copy2(src, dst)
+        copy_with_retry(src, dst)
     return {k: str(v[1]) for k, v in files.items()}
 
 
