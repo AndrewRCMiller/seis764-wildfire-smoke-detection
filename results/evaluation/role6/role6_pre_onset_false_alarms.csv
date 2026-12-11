@@ -1,0 +1,31 @@
+model,sequence_id,camera_id,threshold,pre_onset_observations,false_positives,true_negatives,pre_onset_false_alarm_rate,first_false_alarm_relative_s,first_false_alarm_relative_minutes,false_alarm_status
+EfficientNetB0,20161113_FIRE_bl-n-mobo-c,bl-n-mobo-c,0.5,34,0,34,0.0,,,No false alarm
+EfficientNetB0,20180517_FIRE_smer-tcs10-mobo-c,smer-tcs10-mobo-c,0.5,34,30,4,0.8823529411764706,-2160.0,-36.0,False alarm
+EfficientNetB0,20190610_Pauma_bh-w-mobo-c,bh-w-mobo-c,0.5,34,0,34,0.0,,,No false alarm
+EfficientNetB0,20190712_CottonwoodFire_lp-s-mobo-c,lp-s-mobo-c,0.5,34,12,22,0.35294117647058826,-2160.0,-36.0,False alarm
+EfficientNetB0,20190813_FIRE_69bravo-e-mobo-c,69bravo-e-mobo-c,0.5,34,0,34,0.0,,,No false alarm
+EfficientNetB0,20190930_FIRE_om-s-mobo-c,om-s-mobo-c,0.5,34,34,0,1.0,-2104.0,-35.06666666666667,False alarm
+EfficientNetB0,20191030_CopperCanyon_om-s-mobo-c,om-s-mobo-c,0.5,34,34,0,1.0,-2160.0,-36.0,False alarm
+EfficientNetB0,20200911_FIRE_pi-s-mobo-c,pi-s-mobo-c,0.5,34,0,34,0.0,,,No false alarm
+EfficientNetB0,20240625_DelMarFire_tdlln-n-mobo-c,tdlln-n-mobo-c,0.5,33,0,33,0.0,,,No false alarm
+EfficientNetB0,20240806_Border68FireMayBeHardToFind_om-w-mobo-c,om-w-mobo-c,0.5,34,34,0,1.0,-2159.0,-35.983333333333334,False alarm
+EfficientNetB0,20240902_GabrielFire_wilson-e-mobo-c,wilson-e-mobo-c,0.5,34,34,0,1.0,-2100.0,-35.0,False alarm
+EfficientNetB0,20241031_QuarryFire_sm-w-mobo-c,sm-w-mobo-c,0.5,34,0,34,0.0,,,No false alarm
+EfficientNetB0,20251009_RanchoFire_bm-s-mobo-c,bm-s-mobo-c,0.5,34,10,24,0.29411764705882354,-2160.0,-36.0,False alarm
+EfficientNetB0,20260319_CrosleyFire_mpo-w-mobo-c,mpo-w-mobo-c,0.5,34,29,5,0.8529411764705882,-2099.0,-34.983333333333334,False alarm
+EfficientNetB0,20261015_HendersonFire_buff-s-mobo-c,buff-s-mobo-c,0.5,34,0,34,0.0,,,No false alarm
+CNN-LSTM,20161113_FIRE_bl-n-mobo-c,bl-n-mobo-c,0.5,34,34,0,1.0,-2160.0,-36.0,False alarm
+CNN-LSTM,20180517_FIRE_smer-tcs10-mobo-c,smer-tcs10-mobo-c,0.5,34,34,0,1.0,-2160.0,-36.0,False alarm
+CNN-LSTM,20190610_Pauma_bh-w-mobo-c,bh-w-mobo-c,0.5,34,34,0,1.0,-2144.0,-35.733333333333334,False alarm
+CNN-LSTM,20190712_CottonwoodFire_lp-s-mobo-c,lp-s-mobo-c,0.5,34,34,0,1.0,-2160.0,-36.0,False alarm
+CNN-LSTM,20190813_FIRE_69bravo-e-mobo-c,69bravo-e-mobo-c,0.5,34,34,0,1.0,-2160.0,-36.0,False alarm
+CNN-LSTM,20190930_FIRE_om-s-mobo-c,om-s-mobo-c,0.5,34,34,0,1.0,-2104.0,-35.06666666666667,False alarm
+CNN-LSTM,20191030_CopperCanyon_om-s-mobo-c,om-s-mobo-c,0.5,34,34,0,1.0,-2160.0,-36.0,False alarm
+CNN-LSTM,20200911_FIRE_pi-s-mobo-c,pi-s-mobo-c,0.5,34,34,0,1.0,-2160.0,-36.0,False alarm
+CNN-LSTM,20240625_DelMarFire_tdlln-n-mobo-c,tdlln-n-mobo-c,0.5,33,33,0,1.0,-2100.0,-35.0,False alarm
+CNN-LSTM,20240806_Border68FireMayBeHardToFind_om-w-mobo-c,om-w-mobo-c,0.5,34,34,0,1.0,-2159.0,-35.983333333333334,False alarm
+CNN-LSTM,20240902_GabrielFire_wilson-e-mobo-c,wilson-e-mobo-c,0.5,34,34,0,1.0,-2100.0,-35.0,False alarm
+CNN-LSTM,20241031_QuarryFire_sm-w-mobo-c,sm-w-mobo-c,0.5,34,34,0,1.0,-2159.0,-35.983333333333334,False alarm
+CNN-LSTM,20251009_RanchoFire_bm-s-mobo-c,bm-s-mobo-c,0.5,34,34,0,1.0,-2160.0,-36.0,False alarm
+CNN-LSTM,20260319_CrosleyFire_mpo-w-mobo-c,mpo-w-mobo-c,0.5,34,34,0,1.0,-2159.0,-35.983333333333334,False alarm
+CNN-LSTM,20261015_HendersonFire_buff-s-mobo-c,buff-s-mobo-c,0.5,34,34,0,1.0,-2160.0,-36.0,False alarm

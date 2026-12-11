@@ -1,0 +1,3 @@
+model,early_smoke_recall_5min,early_smoke_recall_30min,overall_false_alarm_rate,recording_detection_rate,recording_false_alarm_rate
+EfficientNetB0,0.42857142857142855,0.5339805825242718,0.4263261296660118,0.7333333333333333,0.5333333333333333
+CNN-LSTM,1.0,1.0,1.0,1.0,1.0

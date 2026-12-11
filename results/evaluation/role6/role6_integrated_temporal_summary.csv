@@ -1,0 +1,3 @@
+model,total_recordings,detected_recordings,undetected_recordings,recording_detection_rate,mean_latency_minutes,median_latency_minutes,mean_additional_delay_s,pre_onset_observations,false_positives,true_negatives,overall_false_alarm_rate,recordings_with_false_alarms,recordings_without_false_alarms,recording_false_alarm_rate,recordings_with_100pct_false_alarm_rate,mean_additional_delay_minutes
+EfficientNetB0,15,11,4,0.7333333333333333,7.722727272727273,3.0,299.72727272727275,509,217,292,0.4263261296660118,8,7,0.5333333333333333,4,4.995454545454546
+CNN-LSTM,15,15,0,1.0,2.751111111111111,3.0,0.0,509,509,0,1.0,15,0,1.0,15,0.0
