@@ -1,8 +1,8 @@
 {
     "project": "Early Wildfire Smoke Detection",
     "role": "Role 6 - Model Evaluation and Comparison",
-    "generated_at_utc": "2026-12-11T01:47:56.131577+00:00",
-    "evaluation_status": "partial",
+    "generated_at_utc": "2026-12-12T04:28:54.512490+00:00",
+    "evaluation_status": "complete",
     "evaluation_scope": {
         "split": "test",
         "evaluation_type": "matched_observations",
@@ -22,12 +22,11 @@
             "CNN-LSTM"
         ],
         "evaluated_models": [
+            "Baseline CNN",
             "EfficientNetB0",
             "CNN-LSTM"
         ],
-        "pending_models": [
-            "Baseline CNN"
-        ],
+        "pending_models": [],
         "classification_thresholds": {
             "Baseline CNN": 0.5,
             "EfficientNetB0": 0.5,

@@ -1,3 +1,4 @@
 model,mean_recall,median_recall,minimum_recall,maximum_recall,recall_std,zero_recall_recordings,perfect_recall_recordings
+Baseline CNN,0.4,0.0,0.0,1.0,0.50709255283711,9,6
 CNN-LSTM,1.0,1.0,1.0,1.0,0.0,0,15
 EfficientNetB0,0.5564406511774932,0.6666666666666666,0.0,1.0,0.4356561854141363,4,5
