@@ -5,7 +5,7 @@
 
 ## 1. Project Overview
 
-This project develops and compares two deep learning approaches
+This project develops and compares two primary deep learning approaches
 for detecting wildfire smoke in camera imagery:
 
 1. Convolutional Neural Network (CNN)
@@ -13,6 +13,11 @@ for detecting wildfire smoke in camera imagery:
 
 The CNN classifies individual images, while the CNN-LSTM
 incorporates temporal information from image sequences.
+
+Role 7 extends this work through pretrained CNN transfer learning and
+spatial and temporal occlusion sensitivity analysis. The selected
+transfer learning model is EfficientNetB0. The explainability study
+compares EfficientNetB0, the custom CNN, and CNN-LSTM on matched candidates.
 
 The project uses HPWREN FIgLib wildfire imagery and additional
 negative examples, including clouds, fog, haze, and dust.
@@ -27,6 +32,7 @@ negative examples, including clouds, fog, haze, and dust.
 | Role 4 | Temporal Dataset and Sequence Preparation |
 | Role 5 | CNN-LSTM Architecture and Training |
 | Role 6 | Model Evaluation and Comparison |
+| Role 7 | Transfer Learning and Model Explainability |
 
 Each role has an assigned notebook directory and GitHub branch.
 
@@ -51,8 +57,14 @@ coordinating changes that affect other roles.
     │   ├── 04_temporal_sequences/
     │   ├── 05_cnn_lstm/
     │   ├── 06_model_evaluation/
+    │   ├── 07_transfer_learning_explainability/
+    │   │   ├── README.md
+    │   │   ├── 07a_transfer_learning.ipynb
+    │   │   └── 07b_occlusion_sensitivity.ipynb
     │   └── shared/
     ├── reports/
+    ├── results/
+    │   └── evaluation/
     ├── src/
     │   ├── preprocessing/
     │   ├── models/
@@ -201,6 +213,10 @@ assigned directory as needed.
 | Role 4 | `notebooks/04_temporal_sequences/` |
 | Role 5 | `notebooks/05_cnn_lstm/` |
 | Role 6 | `notebooks/06_model_evaluation/` |
+| Role 7 | `notebooks/07_transfer_learning_explainability/` |
+
+See the [Role 7 research README](notebooks/07_transfer_learning_explainability/README.md)
+for notebook descriptions, findings, limitations, and execution guidance.
 
 ### Notebook Guidelines
 
@@ -308,6 +324,10 @@ path instead of hardcoding a Colab-specific path.
 - Dataset metadata should use consistent identifiers.
 - Model checkpoints should be stored outside GitHub.
 - Do not duplicate large datasets unnecessarily.
+- Preserve Role 7 experimental results and research artifacts in the shared
+  Google Drive under `results/transfer_learning/` and
+  `results/occlusion_sensitivity/`. The executed notebooks and documentation
+  are maintained in GitHub; the full results packages need not be duplicated.
 
 ## 7. Shared Dataset Metadata
 
@@ -331,7 +351,7 @@ documented as they are finalized.
 
 ## 8. GitHub Collaboration Workflow
 
-The project uses six dedicated development branches,
+The project uses seven dedicated development branches,
 one for each role.
 
 Each member works independently on their assigned branch.
@@ -352,6 +372,7 @@ pull requests during the final integration phase.
 | Role 4 | `role4-temporal-sequences` |
 | Role 5 | `role5-cnn-lstm` |
 | Role 6 | `role6-model-evaluation` |
+| Role 7 | `role7-transfer-learning-explainability` |
 
 These branches are created by the project coordinator.
 
@@ -440,6 +461,9 @@ Roles 2 and 3 coordinate CNN architecture and training.
 Role 6 coordinates evaluation requirements with
 the model development and training roles.
 
+Role 7 coordinates with Roles 1–6 to reuse dataset splits,
+model checkpoints, sequence inputs, and standardized evaluation outputs.
+
 Changes affecting multiple roles should be discussed
 in Microsoft Teams.
 
@@ -460,6 +484,7 @@ Suggested integration order:
 4. Role 3 — CNN training
 5. Role 5 — CNN-LSTM architecture and training
 6. Role 6 — Model evaluation and comparison
+7. Role 7 — Transfer learning and model explainability
 
 The actual merge order may change depending on
 component dependencies.
@@ -518,6 +543,13 @@ The team should coordinate integration points between
 dataset preparation, model development, training,
 temporal sequence preparation, and evaluation.
 
+Role 7 evaluates ImageNet-pretrained MobileNetV2, ResNet50, and
+EfficientNetB0 and investigates class imbalance, weighting, augmentation,
+and threshold selection. Spatial and temporal occlusion experiments
+provide exploratory evidence about model sensitivity, not validated
+smoke localization or operational readiness. Full held-out team model
+comparison remains distinct from the matched occlusion candidate study.
+
 ## 10. Communication
 
 Microsoft Teams is the primary communication channel
@@ -538,14 +570,16 @@ in Teams rather than being scattered across email threads.
 
 ## 11. Project Status
 
-Initial repository and shared infrastructure setup.
+The shared repository, role branches, dataset infrastructure, and
+independent development workflows have been established.
 
-Next steps:
+Role 7 has completed its transfer learning and occlusion sensitivity
+research. Both executed notebooks are preserved on the Role 7 branch.
+The final occlusion research package contains 318 files in shared Google
+Drive, with 283/283 Section 16 verification checks passed.
 
-1. Establish the six role branches.
-2. Invite team members to the private GitHub repository.
-3. Create and share the Google Drive project folder.
-4. Download and organize the HPWREN FIgLib dataset.
-5. Establish shared dataset metadata and preprocessing.
-6. Begin independent development on assigned branches.
-7. Integrate and evaluate the completed models.
+See the [Role 7 research README](notebooks/07_transfer_learning_explainability/README.md)
+for detailed results and artifact locations.
+
+Final team integration, combined evaluation, and pull requests remain
+subject to team coordination. Role 7 has not yet been merged into `main`.
