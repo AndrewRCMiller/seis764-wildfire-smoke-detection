@@ -2,7 +2,61 @@
 
 SEIS 764 Team A · Model A (single image) · its feature extractor is reused by Role 5's CNN-LSTM.
 
-> **Status:** generated with AI assistance on Nov 9, 2026. The data-access, configuration, parameter-count and evaluation code was **executed and tested**. Every TensorFlow step (building, training, saving, predicting) is **written but not yet run**. See `TEST_REPORT.md` and `GENERATION_REPORT.md`.
+> **Historical development status:** generated with AI assistance on Nov 9, 2026. The data-access, configuration, parameter-count and evaluation code was **executed and tested**. Every TensorFlow step (building, training, saving, predicting) is **written but not yet run**. See `TEST_REPORT.md` and `GENERATION_REPORT.md`.
+
+---
+
+## Final integration and verification — December 22, 2026
+
+The Role 2 development branch has been integrated into the
+project's main branch. Original development documentation,
+source code, notebooks, and AI assistance disclosures have
+been preserved.
+
+The historical development status above describes the state
+of the component when its original documentation was created.
+Subsequent development and final repository testing have
+superseded that initial testing status.
+
+### Final automated verification
+
+| Verification component | Result |
+|---|---|
+| Tests collected | 61 |
+| Selected tests passed | 59 |
+| Selected tests failed | 0 |
+| Slow tests deselected | 2 |
+| Execution time | 20.88 seconds |
+
+Final testing exercised TensorFlow/Keras model construction,
+parameter counts, forward inference, feature extraction,
+model serialization, prediction consistency, data access,
+preprocessing, and evaluation utilities.
+
+The test suite reported 408 Keras/NumPy deprecation warnings
+and two optimizer variable-loading warnings. All selected
+tests passed. These results do not establish complete
+end-to-end training reproducibility.
+
+### Execution context
+
+The original instructions below are retained as development
+documentation. Run component-specific commands from
+`notebooks/02_cnn_architecture/`.
+
+Historical Google Drive paths and manifest conventions may
+require adjustment to match the final shared project storage.
+Compatibility with every final dataset artifact was not
+independently verified during repository integration.
+
+Review the completed research notebooks and saved outputs
+before initiating new training or overwriting artifacts.
+
+### Project documentation
+
+- [Main project README](../../../../README.md)
+- [Final repository verification](../../../../docs/FINAL_VERIFICATION.md)
+- [AI assistance disclosure](AI_ASSISTANCE_DISCLOSURE.md)
 
 ---
 

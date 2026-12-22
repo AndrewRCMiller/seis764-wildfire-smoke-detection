@@ -117,4 +117,64 @@ Use the project environment instructions in the [main README](../../README.md). 
 
 ## 6. Completion and integration
 
-Both Role 7 research notebooks are complete and preserved on `role7-transfer-learning-explainability`. The full research artifacts remain in shared Google Drive. Final team-wide held-out model comparison and integration are separate from the completed matched occlusion study. Pull request and merge into `main` are deferred pending coordination.
+Both Role 7 research notebooks are complete. The original
+development branch, `role7-transfer-learning-explainability`,
+and its commit history have been preserved.
+
+The branch was successfully integrated into `main` on
+December 22, 2026, through merge commit `d4a4b6e`.
+
+The complete external research artifacts remain in the
+shared Google Drive.
+
+### Distinct evaluation populations
+
+The project contains three distinct research evaluation
+components:
+
+1. Role 7a independent held-out single-image evaluation.
+2. Role 6 team-wide matched held-out model evaluation using
+   1,080 observations.
+3. Role 7b exploratory spatial and temporal occlusion
+   sensitivity experiments.
+
+The EfficientNetB0 ROC-AUC was 0.6160 in the Role 7a
+held-out evaluation and approximately 0.618 in the final
+Role 6 matched evaluation.
+
+These results originate from different evaluation
+populations and should not be treated as interchangeable.
+
+The 32-candidate matched spatial occlusion analysis is
+exploratory and does not replace either held-out evaluation.
+
+### Final repository verification
+
+Both Role 7 notebooks passed final structural validation.
+
+One incompatible cell ID in the transfer learning notebook
+was removed to preserve compatibility with its original
+notebook format. Parsed notebook content was verified
+against the original committed version.
+
+No research code, experimental outputs, or scientific
+conclusions were substantively modified during integration.
+
+Across the integrated project:
+
+- All 12 tracked notebooks passed structural validation.
+- All 85 selected automated tests passed.
+- Two slow tests were deselected.
+- No historical research experiments were repeated.
+
+These repository checks are separate from the research
+artifact verification described in Section 4.
+
+See the [final repository verification](../../docs/FINAL_VERIFICATION.md)
+and [main project README](../../README.md) for additional
+project-wide information.
+
+**Research status: Complete.**
+
+The evaluated models are not validated for standalone
+operational wildfire detection.

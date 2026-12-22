@@ -1,3 +1,4 @@
+
 # Python
 __pycache__/
 *.py[cod]
@@ -6,6 +7,13 @@ venv/
 .env
 .env.*
 !.env.example
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
 
 # Jupyter
 .ipynb_checkpoints/
@@ -20,19 +28,27 @@ data/processed/
 *.zip
 *.tar
 *.tar.gz
+*.7z
 
-# Model files
+# Model files and local checkpoints
 *.h5
 *.keras
 *.pt
 *.pth
 *.ckpt
 *.tflite
+local_models/
+model_checkpoints/
 
-# TensorBoard
+# TensorBoard and generated logs
 logs/
 runs/
 
-# OS
+# Operating system
 .DS_Store
 Thumbs.db
+
+# Temporary files
+*.tmp
+*.swp
+~$*
