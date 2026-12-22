@@ -1,0 +1,4 @@
+model,total_recordings,evaluable_recordings,detected_recordings,undetected_recordings,not_evaluable_recordings,recording_detection_rate,mean_latency_s,median_latency_s,min_latency_s,max_latency_s,std_latency_s,mean_latency_minutes,median_latency_minutes,mean_additional_delay_s,median_additional_delay_s
+Baseline CNN,15,15,6,9,0,0.4,172.66666666666666,180.0,136.0,180.0,17.96292478040997,2.8777777777777778,3.0,0.0,0.0
+EfficientNetB0,15,15,11,4,0,0.7333333333333333,463.3636363636364,180.0,121.0,1079.0,376.6609278189796,7.722727272727273,3.0,299.72727272727275,0.0
+CNN-LSTM,15,15,15,0,0,1.0,165.06666666666666,180.0,121.0,181.0,25.426270628923113,2.751111111111111,3.0,0.0,0.0

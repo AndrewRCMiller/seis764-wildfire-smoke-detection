@@ -1,0 +1,4 @@
+model,total_recordings,evaluable_recordings,not_evaluable_recordings,pre_onset_observations,false_positives,true_negatives,overall_false_alarm_rate,mean_recording_false_alarm_rate,median_recording_false_alarm_rate,recordings_with_false_alarms,recordings_without_false_alarms,recording_false_alarm_rate,recordings_with_100pct_false_alarm_rate,mean_first_false_alarm_s,median_first_false_alarm_s,earliest_false_alarm_s,mean_first_false_alarm_minutes,median_first_false_alarm_minutes
+Baseline CNN,15,15,0,509,210,299,0.412573673870334,0.41372549019607846,0.0,7,8,0.4666666666666667,6,-2149.0,-2160.0,-2160.0,-35.81666666666667,-36.0
+EfficientNetB0,15,15,0,509,217,292,0.4263261296660118,0.42549019607843136,0.29411764705882354,8,7,0.5333333333333333,4,-2137.75,-2159.5,-2160.0,-35.62916666666667,-35.99166666666667
+CNN-LSTM,15,15,0,509,509,0,1.0,1.0,1.0,15,0,1.0,15,-2147.0,-2160.0,-2160.0,-35.78333333333333,-36.0

@@ -1,0 +1,4 @@
+model,status,observations
+Baseline CNN,Evaluated,1080
+EfficientNetB0,Evaluated,1080
+CNN-LSTM,Evaluated,1080

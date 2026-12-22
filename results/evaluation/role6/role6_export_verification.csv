@@ -1,0 +1,29 @@
+validation_check,status
+role6_classification_metrics.csv,Passed
+role6_camera_metrics.csv,Passed
+role6_camera_generalization_metrics.csv,Passed
+role6_recording_metrics.csv,Passed
+role6_recording_macro_metrics.csv,Passed
+role6_recording_variability.csv,Passed
+role6_early_smoke_metrics.csv,Passed
+role6_detection_latency.csv,Passed
+role6_latency_summary.csv,Passed
+role6_pre_onset_false_alarms.csv,Passed
+role6_false_alarm_summary.csv,Passed
+role6_integrated_temporal_summary.csv,Passed
+role6_integrated_early_temporal_metrics.csv,Passed
+role6_model_availability_status.csv,Passed
+role6_consolidated_model_performance.csv,Passed
+role6_detection_tradeoff.csv,Passed
+role6_matched_model_predictions.csv,Passed
+role6_efficientnet_scope_comparison.csv,Passed
+Matched observation coverage,Passed
+Unique evaluation identifiers,Passed
+Manifest identifier consistency,Passed
+Held-out test split consistency,Passed
+Evaluated model coverage,Passed
+Classification sample counts,Passed
+Confusion matrix totals,Passed
+Classification and temporal error consistency,Passed
+Configuration artifact count,Passed
+Unique artifact inventory entries,Passed

@@ -1,0 +1,4 @@
+model,model_family,results_available,evaluation_status
+Custom CNN,custom_cnn,False,Pending teammate results
+CNN-LSTM,temporal_deep_learning,False,Pending teammate results
+EfficientNetB0,transfer_learning,True,Held-out evaluation completed
