@@ -1,0 +1,90 @@
+# =============================================================================
+# Role 2 — Custom CNN baseline configuration (SEIS 764 Team A, wildfire smoke)
+# =============================================================================
+# Every value here is a STARTING POINT, not a tuned or proven value.
+# Role 3 tunes these. Override any value from the command line, for example:
+#   python run_role2.py train --override training.learning_rate=0.0005
+#
+# Lines marked "TEAM DECISION" are still open; see docs/role2/OPEN_QUESTIONS.md.
+# scikit-learn analogy: this file is like the parameter dictionary you would
+# pass to GridSearchCV — every tunable choice lives in one place.
+# =============================================================================
+
+run_name: cnn_baseline
+seed: 42                 # recorded in every run so results can be repeated
+deterministic: false     # true = repeatable GPU math (slower); see utils.set_seeds
+
+data:
+  # --- Where Role 1's cleaned data lives (master prompt Section 6) ----------
+  # The launcher checks, in order: --clean-data flag > WILDFIRE_CLEAN_DATA
+  # environment variable > this value > a question typed at the keyboard.
+  clean_data_dir: /content/drive/MyDrive/SEIS764-Wildfire/data/processed  # TEAM DECISION
+  manifest_name: images.csv          # searched in the folder, then its manifests/ subfolder
+  splits_file: null                  # CSV with event_group_id,split if the manifest has no split column
+  dataset_version_file: DATASET_VERSION.txt
+  local_cache_dir: /content/clean_data_local   # where a local copy goes (Colab speed-up)
+  use_role1_pipeline: null           # e.g. "src.preprocessing.pipeline:make_datasets" once Role 1 delivers
+
+  # --- Image preparation (Role 1 owns these; the fallback loader mirrors them)
+  input_height: 224                  # TEAM DECISION (team guide Step 12 starting size)
+  input_width: 224
+  channels: 3                        # daytime color images only
+  resize_mode: pad                   # pad (keeps aspect ratio) | crop | stretch
+  pixel_range: [0.0, 1.0]            # pipeline scales pixels to this range; null = pipeline does not scale
+  crop_top_px: 0                     # crop burned-in text? Course CNN-1 p.26 (not yet verified for FIgLib)
+  crop_bottom_px: 0
+
+  # --- Which rows to use -----------------------------------------------------
+  allowed_quality_status: [valid]    # TEAM DECISION: confirm Role 1's spelling
+  allowed_label_status: [verified, provisional]
+  train_split: train
+  val_split: validation
+  test_split: test                   # counted in the data check, never loaded for training
+
+  # --- Speed and convenience -------------------------------------------------
+  cache: none                        # none | memory | disk (disk uses cache_dir)
+  cache_dir: /content/tf_cache
+  shuffle_buffer_after_cache: 2048   # only used when cache is memory or disk
+  augment: false                     # Role 1's decision; training stream only when true
+  max_events_per_split: null         # e.g. 6 for a quick run (keeps whole fire events)
+  quick_check_sample: 500            # files checked by --quick-check
+  decode_check_sample: 20            # images actually opened during the data check
+
+model:
+  block_filters: [16, 32, 64, 128]   # more filters as maps shrink (course CNN-2 p.13)
+  convs_per_block: 2                 # two convolutions before each pool (CNN-2 p.6)
+  kernel_size: 3
+  use_batchnorm: true                # Conv -> BN -> ReLU (CNN-2 p.21); avoid if batch < 8
+  global_pool: avg                   # avg (GAP, CNN-2 p.34) | flatten (comparison experiments only)
+  dense_units: [64]                  # gradual bottleneck 128 -> 64 -> 1 (CNN-3 p.27)
+  dropout_rate: 0.0                  # Role 3 tunes; the course example uses 0.3 (CNN-2 p.34)
+  include_rescaling: false           # true only if pixel_range is null (never scale twice)
+
+training:
+  optimizer: adam                    # team guide Step 20
+  learning_rate: 0.001
+  batch_size: 32
+  epochs: 30
+  class_weight: null                 # null | balanced | {0: 1.0, 1: 2.0}
+  checkpoint_monitor: val_loss       # never an accuracy metric (course NN-3 p.20)
+  checkpoint_mode: min               # min for losses, max for pr_auc / roc_auc / recall / precision
+  early_stopping: true
+  early_stopping_patience: 5         # TEAM DECISION (Role 3)
+  quick_run_epochs: 2                # used by "Quick training run"
+  quick_run_max_events: 6            # whole fire events kept per split in a quick run
+
+output:
+  model_dir: /content/drive/MyDrive/SEIS764-Wildfire/models/cnn  # checkpoints: Google Drive, never Git
+  experiments_dir: experiments       # run logs (small text files; safe for Git)
+  figures_dir: results/figures
+  metrics_dir: results/metrics
+
+evaluation:
+  threshold: 0.5                     # for the validation confusion matrix only; final choice is Role 6's
+  recall_target: 0.9                 # threshold table reports the highest threshold reaching this recall
+  benchmark_warmup: 10
+  benchmark_runs: 200
+  tsne_max_points: 2000
+  shortcut_max_images_per_split: 3000
+  feature_map_layers: [b1_conv1, b2_bn2, b4_relu2]
+  feature_map_channels: 8
